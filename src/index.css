@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Noura Beauty - Elegant Russian Cosmetics */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+
+    /* Elegant Rose Pink */
+    --primary: 340 75% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Soft Blush */
+    --secondary: 340 30% 95%;
+    --secondary-foreground: 340 75% 35%;
+
+    --muted: 340 20% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    /* Golden Accent */
+    --accent: 43 74% 49%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 340 20% 90%;
+    --input: 340 20% 90%;
+    --ring: 340 75% 65%;
+
+    --radius: 0.75rem;
+
+    /* Custom Noura Colors */
+    --rose-light: 340 100% 97%;
+    --rose-medium: 340 50% 85%;
+    --gold: 43 74% 49%;
+    --gold-light: 43 74% 90%;
+    --champagne: 35 40% 95%;
+
+    /* Русская Красота — Russian Beauty Identity */
+    --crimson: 0 75% 35%;          /* #8B0000 deep crimson */
+    --crimson-bright: 354 65% 48%; /* #CC2936 bright crimson */
+    --crimson-light: 354 80% 95%;
+    --russian-gold: 46 65% 53%;    /* #D4AF37 royal gold */
+    --russian-gold-light: 46 80% 92%;
+    --slavic-cream: 35 45% 97%;
+
+    /* Gradients */
+    --gradient-rose: linear-gradient(135deg, hsl(340 100% 97%) 0%, hsl(340 50% 92%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(43 74% 49%) 0%, hsl(35 80% 60%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(340 100% 97%) 0%, hsl(0 0% 100%) 100%);
+    --gradient-russian: linear-gradient(135deg, hsl(0 75% 35%) 0%, hsl(354 65% 48%) 50%, hsl(346 70% 55%) 100%);
+    --gradient-russian-soft: linear-gradient(135deg, hsl(354 80% 97%) 0%, hsl(46 80% 96%) 100%);
+    --gradient-royal: linear-gradient(135deg, hsl(0 75% 30%) 0%, hsl(46 65% 53%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -2px hsl(340 50% 50% / 0.1);
+    --shadow-card: 0 8px 30px -8px hsl(340 50% 50% / 0.15);
+    --shadow-hover: 0 12px 40px -12px hsl(340 50% 50% / 0.25);
+    --shadow-russian: 0 10px 30px -10px hsl(0 75% 35% / 0.4);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 340 75% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 340 30% 95%;
+    --sidebar-accent-foreground: 340 75% 35%;
+    --sidebar-border: 340 20% 90%;
+    --sidebar-ring: 340 75% 65%;
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 340 75% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 340 30% 15%;
+    --secondary-foreground: 340 75% 80%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 43 74% 49%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 340 75% 65%;
+
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 340 75% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 340 30% 15%;
+    --sidebar-accent-foreground: 340 75% 80%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 340 75% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-tajawal antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(43 74% 49%) 0%, hsl(35 80% 60%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-russian {
+    background: var(--gradient-royal);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-rose { background: var(--gradient-rose); }
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .bg-gradient-russian { background: var(--gradient-russian); }
+  .bg-gradient-russian-soft { background: var(--gradient-russian-soft); }
+  .bg-gradient-royal { background: var(--gradient-royal); }
+
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-hover { box-shadow: var(--shadow-hover); }
+  .shadow-russian { box-shadow: var(--shadow-russian); }
+
+  .text-crimson { color: hsl(var(--crimson-bright)); }
+  .text-russian-gold { color: hsl(var(--russian-gold)); }
+  .bg-crimson { background-color: hsl(var(--crimson-bright)); }
+  .bg-russian-gold { background-color: hsl(var(--russian-gold)); }
+  .border-russian-gold { border-color: hsl(var(--russian-gold)); }
+
+  .slavic-pattern {
+    background-image: repeating-linear-gradient(45deg, hsl(var(--russian-gold) / 0.15) 0, hsl(var(--russian-gold) / 0.15) 2px, transparent 2px, transparent 12px);
+  }
+
+  .animate-float { animation: float 3s ease-in-out infinite; }
+  .animate-shimmer { animation: shimmer 2s ease-in-out infinite; }
+  .animate-slide-up { animation: slideUp 0.5s ease-out forwards; }
+  .animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
